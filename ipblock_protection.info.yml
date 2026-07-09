@@ -1,0 +1,7 @@
+name: 'IP Block Protection'
+type: module
+description: 'Screens front-end requests through the ip-block.com service and blocks disallowed visitors as early as possible. Compatible with Drupal core and Drupal Commerce.'
+package: Security
+# Built and tested against the current stable Drupal 11 series (11.4.x).
+core_version_requirement: ^10 || ^11
+configure: ipblock_protection.settings

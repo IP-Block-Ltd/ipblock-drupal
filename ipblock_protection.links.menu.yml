@@ -1,0 +1,6 @@
+ipblock_protection.settings:
+  title: 'IP Block Protection'
+  description: 'Configure the ip-block.com IP screening service.'
+  parent: system.admin_config_system
+  route_name: ipblock_protection.settings
+  weight: 50

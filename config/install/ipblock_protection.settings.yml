@@ -1,0 +1,10 @@
+enabled: false
+site_id: ''
+api_key: ''
+api_url: 'https://api.ip-block.com/v1/check'
+fail_open: true
+cache_ttl: 300
+behind_proxy: false
+block_action: redirect
+block_message: 'Access denied.'
+whitelist: ''

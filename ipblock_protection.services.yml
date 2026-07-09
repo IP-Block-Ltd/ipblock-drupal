@@ -1,0 +1,32 @@
+services:
+  # Thin HTTP transport around the ip-block.com REST endpoint.
+  ipblock_protection.client:
+    class: Drupal\ipblock_protection\IpBlockClient
+    arguments:
+      - '@http_client'
+      - '@config.factory'
+      - '@logger.channel.ipblock_protection'
+
+  # Decision engine: whitelist, cache, real-IP resolution and fail mode.
+  ipblock_protection.checker:
+    class: Drupal\ipblock_protection\IpBlockChecker
+    arguments:
+      - '@ipblock_protection.client'
+      - '@config.factory'
+      - '@cache.default'
+
+  # Dedicated logger channel so operators can filter IP Block events.
+  logger.channel.ipblock_protection:
+    parent: logger.channel_base
+    arguments:
+      - 'ipblock_protection'
+
+  # Guard that runs on the earliest kernel REQUEST event.
+  ipblock_protection.request_subscriber:
+    class: Drupal\ipblock_protection\EventSubscriber\IpBlockSubscriber
+    arguments:
+      - '@ipblock_protection.checker'
+      - '@config.factory'
+      - '@router.admin_context'
+    tags:
+      - { name: event_subscriber }

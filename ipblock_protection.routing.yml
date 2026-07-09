@@ -1,0 +1,7 @@
+ipblock_protection.settings:
+  path: '/admin/config/system/ipblock-protection'
+  defaults:
+    _form: 'Drupal\ipblock_protection\Form\SettingsForm'
+    _title: 'IP Block Protection'
+  requirements:
+    _permission: 'administer site configuration'
